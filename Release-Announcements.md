@@ -12,8 +12,7 @@ After a day of development and testing, I am thrilled to announce that the unoff
 
 The Hunspell Dictionaries Content Snap is an attempt to allow multiple snaps to share a single copy of the Hunspell spellchecking dictionaries for multiple languages via the content interface.  It allows snapped apps. that implements spellchecking via the infamous Hunspell library to not ship independent copies of the spellchecking dictionaries in their snaps, which takes about 200MiB(uncompressed)/32MiB(squashed) of disk space.
 
-This snap does not feature any applications and is not intended to be used by regular users, instead, it is for snap 
-packages to implement a counterpart plug to connect and map its content into their snaps.
+This snap does not feature any applications and is not intended to be used by regular users, instead, it is for snap packagers to implement a counterpart plug to connect and map its content into their snaps.
 
 Refer the following forum topics for its usage:  
 [The content interface - doc - snapcraft.io](https://forum.snapcraft.io/t/the-content-interface/1074)
@@ -60,31 +59,45 @@ or create a new topic under `snap` category in the Snapcraft Forums
 
 <https://github.com/Lin-Buo-Ren/hunspell-dictionaries-snap>
 
-[Project]是一個由[Lead Developer]等人所開發的[Project Summary]，[insert introduction here]。
+Hunspell拼字檢查字典的非官方內容共享Snap軟體包是一個透過content權限限縮界面讓多個Snap軟體包共用一份包含多個語言的Hunspell拼字檢查字典的嘗試。它能讓以著名的 Hunspell 程式庫實作拼字檢查功能的 Snap 應用不需要在自己的 Snap 軟體包中自帶一份佔用 200MiB（未經壓縮）/ 32MiB（經壓縮）磁碟空間的拼字檢查字典。
 
-[Motivation of snapping the application]。[Additional information about the snap]。
+此Snap軟體包並不自帶任何的應用軟體且不是設計用來給一般使用者使用者使用，而是由Snap打包者們實作對應的界面插頭(interface plug)以連接到這個Snap包並將其內容映射到他們的Snap軟體包中。
 
-我們目前正在讓這份成果貢獻至[Project]上游，應在近期內就會有結果，敬請[一同關注]()！
+使用方式請參閱下列論壇主題：
+[The content interface - doc - snapcraft.io](https://forum.snapcraft.io/t/the-content-interface/1074)
 
-### 如何安裝 ###
+### 如何使用 ###
+消費Snap包的snapcraft.yaml檔案中必須定義一個連接用的對應界面插頭：
+
+```yaml
+plugs:
+  hunspell-dictionaries-plug:
+    content: hunspell-dictionaries
+    interface: content
+    target: $SNAP/usr/share/hunspell
+    default-provider: hunspell-dictionaries:hunspell-dictionaries
 ```
-# 安裝Snap軟體
-sudo snap install _snap_name_
 
-# 將Snap軟體連接到選用界面
-## removable-media：用於存取位於 `/media/*` 與 `/run/media/*` 中的Git版控庫
-sudo snap connect _snap_name_:removable-media
+然後再以常態作法進行安裝，不同的是須將定義好的界面插頭連接到 `hunspell-dictionaries` Snap軟體包的 `hunspell-dictionaries` 界面插槽(interface slot)中：
+
+```
+# 安裝Snap軟體包 #
+sudo snap install hunspell-dictionaries
+
+# 將Snap軟體連接到必要界面 #
+## hunspell-dictionaries：於 $SNAP/usr/share/hunspell 目錄提供 Hunspell 拼字檢查字典 ##
+sudo snap connect _consumer_snap_name_:hunspell-dictionaries-plug hunspell-dictionaries:hunspell-dictionaries
 ```
 
 ### 相關連結 ###
 * 打包食譜來源碼  
-  <https://github.com/_repo__owner_id__/_repo__id__>
-* 上游專案  
-  <https://example.com/upstream-project-url>
+  <https://github.com/Lin-Buo-Ren/hunspell-dictionaries-snap>
+* Desktop: allow access to host hunspell dictionaries - snapd - snapcraft.io  
+  <https://forum.snapcraft.io/t/desktop-allow-access-to-host-hunspell-dictionaries/2598>
 
 ### 支援 ###
 請參閱本專案的議題追蹤系統  
-<https://github.com/_repo__owner_id__/_repo__id__/issues>
+<https://github.com/Lin-Buo-Ren/hunspell-dictionaries-snap/issues>
 
 或是到 Snapcraft 論壇的 snap 主題類別中建檔新主題  
 <https://forum.snapcraft.io>
