@@ -16,17 +16,16 @@ This snap does not feature any applications and is not intended to be used by re
 
 Refer the following forum topics for its usage:  
 [The content interface - doc - snapcraft.io](https://forum.snapcraft.io/t/the-content-interface/1074)
-
-### How to Use ###
+## How to Use ##
 The consumer snap's snapcraft.yaml must define a counterpart plug for connection:
 
 ```yaml
 plugs:
   hunspell-dictionaries-plug:
-    content: hunspell-dictionaries
+    content: hunspell-dictionaries-1-3-1604
     interface: content
     target: $SNAP/usr/share/hunspell
-    default-provider: hunspell-dictionaries:hunspell-dictionaries
+    default-provider: hunspell-dictionaries
 ```
 
 Then do the regular things, except connecting the plug to `hunspell-dictionaries` snap's `hunspell-dictionaries` slot:
@@ -36,7 +35,7 @@ Then do the regular things, except connecting the plug to `hunspell-dictionaries
     
     # Connect the Snap to the Mandatory Interface #
     ## hunspell-dictionaries: Providing hunspell dictionaries at $SNAP/usr/share/hunspell ##
-    sudo snap connect _consumer_snap_name_:hunspell-dictionaries-plug hunspell-dictionaries:hunspell-dictionaries
+    sudo snap connect _consumer_snap_name_:hunspell-dictionaries-plug hunspell-dictionaries:hunspell-dictionaries-1-3-1604
 
 ### Related Links ###
 * Packaging recipe source code  
@@ -72,13 +71,13 @@ Hunspell拼字檢查字典的非官方內容共享Snap軟體包是一個透過co
 ```yaml
 plugs:
   hunspell-dictionaries-plug:
-    content: hunspell-dictionaries
+    content: hunspell-dictionaries-1-3-1604
     interface: content
     target: $SNAP/usr/share/hunspell
-    default-provider: hunspell-dictionaries:hunspell-dictionaries
+    default-provider: hunspell-dictionaries
 ```
 
-然後再以常態作法進行安裝，不同的是須將定義好的界面插頭連接到 `hunspell-dictionaries` Snap軟體包的 `hunspell-dictionaries` 界面插槽(interface slot)中：
+然後再以常態作法進行安裝，不同的是須將定義好的界面插頭連接到 `hunspell-dictionaries` Snap軟體包的 `hunspell-dictionaries-1-3-1604` 界面插槽(interface slot)中：
 
 ```
 # 安裝Snap軟體包 #
@@ -86,7 +85,7 @@ sudo snap install hunspell-dictionaries
 
 # 將Snap軟體連接到必要界面 #
 ## hunspell-dictionaries：於 $SNAP/usr/share/hunspell 目錄提供 Hunspell 拼字檢查字典 ##
-sudo snap connect _consumer_snap_name_:hunspell-dictionaries-plug hunspell-dictionaries:hunspell-dictionaries
+sudo snap connect _consumer_snap_name_:hunspell-dictionaries-plug hunspell-dictionaries:hunspell-dictionaries-1-3-1604
 ```
 
 ### 相關連結 ###
