@@ -67,7 +67,7 @@ Hunspell拼字檢查字典的非官方內容共享Snap軟體包是一個透過co
 [The content interface - doc - snapcraft.io](https://forum.snapcraft.io/t/the-content-interface/1074)
 
 ### 如何使用 ###
-消費Snap包的snapcraft.yaml檔案中必須定義一個連接用的對應界面插頭：
+內容消費Snap包的snapcraft.yaml檔案中必須定義一個連接用的對應界面插頭：
 
 ```yaml
 plugs:
