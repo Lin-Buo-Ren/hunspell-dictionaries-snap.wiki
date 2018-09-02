@@ -1,9 +1,9 @@
 ## Maintainence Links ##
 * [x] [Snapcraft Forums](https://forum.snapcraft.io/t/the-hunspell-dictionaries-content-snap/7160)
 * [ ] [PTT #Linux](http://term.ptt.cc)
-* [ ] [Ubuntu Forums](https://ubuntuforums.org)
+* [ ] (skipped, not a app. snap)[Ubuntu Forums](https://ubuntuforums.org)
 * [x] [Ubuntu 正體中文社團](https://www.facebook.com/groups/ubuntu.zh.hant/permalink/2223243634397613/)
-* [ ] [Ubuntu 正體中文站](https://www.ubuntu-tw.org)
+* [ ] (skipped, not a app. snap)[Ubuntu 正體中文站](https://www.ubuntu-tw.org)
 
 ## English ##
 After a day of development and testing, I am thrilled to announce that the unofficial packaging work of the Hunspell Dictionaries Content Snap has finally reached its end.
