@@ -77,7 +77,7 @@ plugs:
     default-provider: hunspell-dictionaries
 ```
 
-然後再以常態作法進行安裝，不同的是須將定義好的界面插頭連接到 `hunspell-dictionaries` Snap軟體包的 `hunspell-dictionaries-1-3-1604` 界面插槽(interface slot)中：
+然後再以常態作法進行安裝，不同的是須將內容消費Snap包定義好的 `hunspell-dictionaries-plug` 界面插頭連接到 `hunspell-dictionaries` Snap軟體包的 `hunspell-dictionaries-1-3-1604` 界面插槽(interface slot)中：
 
 ```
 # 安裝Snap軟體包 #
